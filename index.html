@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Aurora Chess</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <section class="hero-card">
+        <div class="title-block">
+          <p class="eyebrow">Beautiful chess with a legal-move AI</p>
+          <h1>Aurora Chess</h1>
+          <p class="subtitle">Play White against an engine that understands checks, pins, castling, en passant, promotion, checkmate, and stalemate.</p>
+        </div>
+        <div class="controls">
+          <button id="restartButton" type="button">Restart Game</button>
+          <label class="select-label">
+            AI strength
+            <select id="depthSelect">
+              <option value="1">Fast</option>
+              <option value="2" selected>Balanced</option>
+              <option value="3">Deep</option>
+            </select>
+          </label>
+        </div>
+      </section>
+
+      <section class="game-layout" aria-label="Chess game">
+        <aside class="panel glass">
+          <h2>Game Status</h2>
+          <p id="statusText" class="status-text">White to move.</p>
+          <div class="turn-row">
+            <span id="whiteClock" class="turn-pill active">You: White</span>
+            <span id="blackClock" class="turn-pill">AI: Black</span>
+          </div>
+          <div class="captured-wrap">
+            <h3>Captured by you</h3>
+            <div id="capturedByWhite" class="captured"></div>
+            <h3>Captured by AI</h3>
+            <div id="capturedByBlack" class="captured"></div>
+          </div>
+        </aside>
+
+        <div class="board-frame">
+          <div class="board-glow"></div>
+          <div id="board" class="board" role="grid" aria-label="Chess board"></div>
+          <div id="promotionPanel" class="promotion-panel hidden" aria-live="polite"></div>
+        </div>
+
+        <aside class="panel glass moves-panel">
+          <h2>Move History</h2>
+          <ol id="moveList" class="move-list"></ol>
+        </aside>
+      </section>
+    </main>
+
+    <div id="endOverlay" class="overlay hidden" role="dialog" aria-modal="true" aria-labelledby="endTitle">
+      <div class="overlay-card glass">
+        <p id="endKicker" class="eyebrow">Game over</p>
+        <h2 id="endTitle">Winner</h2>
+        <p id="endMessage"></p>
+        <button id="overlayRestartButton" type="button">Play Again</button>
+      </div>
+    </div>
+
+    <script type="module" src="src/app.js"></script>
+  </body>
+</html>
